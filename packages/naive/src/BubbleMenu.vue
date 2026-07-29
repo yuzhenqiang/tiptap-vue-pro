@@ -153,6 +153,13 @@ useEditorPluginRegistration({
   background: var(--n-color-hover, rgba(24, 160, 88, 0.1));
 }
 
+.tvp-bubble :deep(.n-button.n-button--primary-type),
+.tvp-bubble :deep(.n-button.n-button--primary-type:hover),
+.tvp-bubble :deep(.n-button.n-button--primary-type:focus) {
+  color: var(--n-primary-color, #18a058);
+  background: var(--n-primary-color-suppl, rgba(24, 160, 88, 0.12));
+}
+
 .tvp-bubble-link-mask {
   position: fixed;
   inset: 0;

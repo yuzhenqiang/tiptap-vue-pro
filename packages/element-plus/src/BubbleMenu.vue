@@ -164,6 +164,13 @@ useEditorPluginRegistration({
   background: var(--el-color-primary-light-9, #ecf5ff);
 }
 
+.tvp-bubble :deep(.el-button--primary.is-text),
+.tvp-bubble :deep(.el-button--primary.is-text:not(.is-disabled):hover),
+.tvp-bubble :deep(.el-button--primary.is-text:not(.is-disabled):focus) {
+  color: var(--el-color-primary, #409eff);
+  background: var(--el-color-primary-light-9, #ecf5ff);
+}
+
 /* 链接快捷输入 */
 .tvp-bubble-link-mask {
   position: fixed;
