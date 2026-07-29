@@ -117,15 +117,40 @@ useEditorPluginRegistration({
 
 <style scoped>
 .tvp-bubble {
-  display: flex;
+  display: inline-flex;
   visibility: hidden;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
+  width: max-content;
   padding: 4px;
-  background: var(--n-color, #fff);
-  border: 1px solid var(--n-border-color, #dcdfe6);
+  background: var(--n-popover-color, var(--n-color, #fff));
+  border: 1px solid var(--n-border-color, #efeff5);
   border-radius: 6px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--n-box-shadow, 0 2px 12px rgba(0, 0, 0, 0.12));
+  color: var(--n-text-color-2, #303133);
+}
+
+.tvp-bubble :deep(.n-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  line-height: 1;
+  color: var(--n-text-color-2, #303133);
+}
+
+.tvp-bubble :deep(.n-button svg) {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.tvp-bubble :deep(.n-button:hover),
+.tvp-bubble :deep(.n-button:focus) {
+  color: var(--n-primary-color, #18a058);
+  background: var(--n-color-hover, rgba(24, 160, 88, 0.1));
 }
 
 .tvp-bubble-link-mask {

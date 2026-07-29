@@ -124,19 +124,44 @@ useEditorPluginRegistration({
 
 <style scoped>
 .tvp-bubble {
-  display: flex;
+  display: inline-flex;
   visibility: hidden;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
+  width: max-content;
   padding: 4px;
-  background: var(--el-bg-color, #fff);
-  border: 1px solid var(--el-border-color, #dcdfe6);
+  background: var(--el-bg-color-overlay, var(--el-bg-color, #fff));
+  border: 1px solid var(--el-border-color-light, var(--el-border-color, #dcdfe6));
   border-radius: 6px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--el-box-shadow-light, 0 2px 12px rgba(0, 0, 0, 0.12));
+  color: var(--el-text-color-regular, #606266);
+}
+
+.tvp-bubble :deep(.el-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  line-height: 1;
+  color: var(--el-text-color-regular, #606266);
+}
+
+.tvp-bubble :deep(.el-button svg) {
+  display: block;
+  flex: 0 0 auto;
 }
 
 .tvp-bubble :deep(.el-button + .el-button) {
   margin-left: 0;
+}
+
+.tvp-bubble :deep(.el-button.is-text:not(.is-disabled):hover),
+.tvp-bubble :deep(.el-button.is-text:not(.is-disabled):focus) {
+  color: var(--el-color-primary, #409eff);
+  background: var(--el-color-primary-light-9, #ecf5ff);
 }
 
 /* 链接快捷输入 */

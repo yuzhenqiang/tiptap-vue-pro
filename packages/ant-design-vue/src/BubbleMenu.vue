@@ -124,15 +124,40 @@ useEditorPluginRegistration({
 
 <style scoped>
 .tvp-bubble {
-  display: flex;
+  display: inline-flex;
   visibility: hidden;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
+  width: max-content;
   padding: 4px;
   background: var(--tvp-ant-bg-color, #fff);
-  border: 1px solid var(--tvp-ant-border-color, #dcdfe6);
+  border: 1px solid var(--tvp-ant-border-color-light, var(--tvp-ant-border-color, #dcdfe6));
   border-radius: 6px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--tvp-ant-box-shadow-light, 0 2px 12px rgba(0, 0, 0, 0.12));
+  color: var(--tvp-ant-text-color-regular, #303133);
+}
+
+.tvp-bubble :deep(.tvp-ant-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  line-height: 1;
+  color: var(--tvp-ant-text-color-regular, #303133);
+}
+
+.tvp-bubble :deep(.tvp-ant-button svg) {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.tvp-bubble :deep(.tvp-ant-button.is-text:hover),
+.tvp-bubble :deep(.tvp-ant-button.is-text:focus) {
+  color: var(--tvp-ant-primary-color, #1677ff);
+  background: var(--tvp-ant-primary-bg, #e6f4ff);
 }
 
 /* 链接快捷输入 */
