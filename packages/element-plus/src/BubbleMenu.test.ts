@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
+import { BubbleMenuPlugin } from '@tiptap/extension-bubble-menu'
 import BubbleMenu from './BubbleMenu.vue'
 import type { ProEditorContext } from 'tiptap-vue-pro-core'
 
@@ -10,6 +11,15 @@ vi.mock('@tiptap/extension-bubble-menu', () => ({
 
 function createEditor(inLink = false) {
   return {
+    state: {
+      selection: {
+        empty: false,
+        from: 1,
+        to: 2,
+        $from: { depth: 0, node: vi.fn() },
+      },
+      schema: { marks: {} },
+    },
     getAttributes: vi.fn((name: string) => (name === 'link' && inLink ? { href: 'https://old.example.com' } : {})),
     isActive: vi.fn((name: string) => name === 'link' && inLink),
     registerPlugin: vi.fn(),
@@ -115,5 +125,23 @@ describe('Element Plus BubbleMenu', () => {
 
     expect(first.unregisterPlugin).toHaveBeenCalledWith('proBubbleMenu')
     expect(second.registerPlugin).toHaveBeenCalledTimes(1)
+  })
+
+  it('图片节点隐藏文字 BubbleMenu,普通文字选区仍显示', () => {
+    const editor = createEditor()
+    editor.isActive.mockImplementation((name: string) => name === 'image')
+    wrapper = mount(BubbleMenu, {
+      attachTo: document.body,
+      props: { editor: editor as never, ctx: createCtx() },
+    })
+
+    const calls = vi.mocked(BubbleMenuPlugin).mock.calls
+    const options = calls[calls.length - 1]?.[0]
+
+    expect(options?.shouldShow?.({ editor: editor as never, state: editor.state as never } as never)).toBe(false)
+    expect(editor.isActive).toHaveBeenCalledWith('image')
+
+    editor.isActive.mockReturnValue(false)
+    expect(options?.shouldShow?.({ editor: editor as never, state: editor.state as never } as never)).toBe(true)
   })
 })

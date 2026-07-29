@@ -75,6 +75,7 @@ useEditorPluginRegistration({
     shouldShow: ({ editor, state }) => {
       // 仅在有非空选区时显示(纯光标点击不弹)
       if (state.selection.empty) return false
+      if (editor.isActive('image')) return false
       // 链接范围由 LinkBubbleMenu 独占,避免与普通文字 bubble 同时出现。
       if (getActiveLinkRange(editor)) return false
       if (getSelectedFileAttachment(editor)) return false

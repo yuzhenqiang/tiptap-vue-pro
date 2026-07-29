@@ -70,6 +70,7 @@ useEditorPluginRegistration({
     updateDelay: 100,
     shouldShow: ({ editor, state }) => {
       if (state.selection.empty) return false
+      if (editor.isActive('image')) return false
       if (getActiveLinkRange(editor)) return false
       if (getSelectedFileAttachment(editor)) return false
       if (getSelectedMediaNode(editor)) return false
