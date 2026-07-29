@@ -160,6 +160,14 @@ useEditorPluginRegistration({
   background: var(--tvp-ant-primary-bg, #e6f4ff);
 }
 
+.tvp-bubble :deep(.tvp-ant-button--primary.is-text),
+.tvp-bubble :deep(.tvp-ant-button--primary.is-text:hover),
+.tvp-bubble :deep(.tvp-ant-button--primary.is-text:focus) {
+  color: var(--tvp-ant-color-primary, #1677ff);
+  background: var(--tvp-ant-color-primary-light-9, #e6f4ff);
+  box-shadow: none;
+}
+
 /* 链接快捷输入 */
 .tvp-bubble-link-mask {
   position: fixed;
