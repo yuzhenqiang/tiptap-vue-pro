@@ -24,7 +24,6 @@ const props = defineProps<{
 }>()
 
 const rootEl = ref<HTMLElement | null>(null)
-const isVisible = ref(false)
 
 const ctx = computed(() => props.ctx)
 const fallbackT = resolveLocale().t
@@ -98,7 +97,6 @@ useEditorPluginRegistration({
   <div
     ref="rootEl"
     class="tvp-bubble"
-    :class="{ 'is-visible': isVisible }"
   >
     <ElButton text :aria-label="t('command.bold')" :type="ctx.isActive('bold') ? 'primary' : 'default'" @click="ctx.commands.bold()"><Bold :size="16" /></ElButton>
     <ElButton text :aria-label="t('command.italic')" :type="ctx.isActive('italic') ? 'primary' : 'default'" @click="ctx.commands.italic()"><Italic :size="16" /></ElButton>
@@ -126,7 +124,8 @@ useEditorPluginRegistration({
 
 <style scoped>
 .tvp-bubble {
-  display: none;
+  display: flex;
+  visibility: hidden;
   align-items: center;
   gap: 1px;
   padding: 4px;
@@ -134,10 +133,6 @@ useEditorPluginRegistration({
   border: 1px solid var(--el-border-color, #dcdfe6);
   border-radius: 6px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
-}
-
-.tvp-bubble.is-visible {
-  display: flex;
 }
 
 .tvp-bubble :deep(.el-button + .el-button) {
