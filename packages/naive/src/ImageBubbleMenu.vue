@@ -315,7 +315,7 @@ async function remove() {
 .tvp-img-bubble :deep(.n-button.n-button--primary-type:focus) {
   border-radius: 6px;
   color: var(--n-primary-color, #18a058);
-  background: var(--n-primary-color-suppl, rgba(24, 160, 88, 0.12));
+  background: color-mix(in srgb, var(--n-primary-color, #18a058) 12%, transparent);
 }
 
 /* 文字按钮(尺寸预设)略宽,容下两个汉字,但仍保持 28px 高度对齐 */

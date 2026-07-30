@@ -158,7 +158,7 @@ useEditorPluginRegistration({
 .tvp-bubble :deep(.n-button.n-button--primary-type:hover),
 .tvp-bubble :deep(.n-button.n-button--primary-type:focus) {
   color: var(--n-primary-color, #18a058);
-  background: var(--n-primary-color-suppl, rgba(24, 160, 88, 0.12));
+  background: color-mix(in srgb, var(--n-primary-color, #18a058) 12%, transparent);
   border-radius: 6px;
 }
 

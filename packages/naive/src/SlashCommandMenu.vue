@@ -111,7 +111,7 @@ function execute(item: SlashCommandItem) {
 }
 
 .tvp-slash-menu__item.is-active {
-  background: var(--n-color-target, #f0f6ff);
+  background: var(--n-hover-color, #f0f6ff);
   color: var(--n-primary-color, #18a058);
 }
 
