@@ -176,6 +176,7 @@ export {
   getCommandLabel,
   getCommandMeta,
   isToolbarCommandActive,
+  isToolbarCommandEnabled,
   runToolbarCommand,
 } from './commandRegistry'
 export type { CommandMeta, ToolbarCommandPayload } from './commandRegistry'

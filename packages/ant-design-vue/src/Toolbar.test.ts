@@ -226,6 +226,20 @@ describe('Ant Design Vue Toolbar', () => {
     expect(wrapper.find(`button[aria-label="${getCommandLabel('clearFormat')}"]`).exists()).toBe(true)
   })
 
+  it('根据历史命令可用性禁用撤销和重做按钮', () => {
+    const ctx = createCtx()
+    ctx.editor.value = {
+      can: () => ({ undo: () => true, redo: () => false }),
+    } as never
+    wrapper = mount(Toolbar, {
+      attachTo: document.body,
+      props: { ctx, toolbar: [['undo', 'redo']] },
+    })
+
+    expect(wrapper.find(`button[aria-label="${getCommandLabel('undo')}"]`).attributes('disabled')).toBeUndefined()
+    expect(wrapper.find(`button[aria-label="${getCommandLabel('redo')}"]`).attributes('disabled')).toBe('')
+  })
+
   it('仅渲染配置的内置工具栏项', () => {
     const ctx = createCtx()
     wrapper = mount(Toolbar, {

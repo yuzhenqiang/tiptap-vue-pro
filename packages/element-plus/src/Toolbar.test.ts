@@ -228,6 +228,20 @@ describe('Element Plus Toolbar', () => {
     expect(wrapper.find('button[aria-label="标题"]').exists()).toBe(false)
   })
 
+  it('根据历史命令可用性禁用撤销和重做按钮', () => {
+    const ctx = createCtx()
+    ctx.editor.value = {
+      can: () => ({ undo: () => true, redo: () => false }),
+    } as never
+    wrapper = mount(Toolbar, {
+      attachTo: document.body,
+      props: { ctx, toolbar: [['undo', 'redo']] },
+    })
+
+    expect(wrapper.find(`button[aria-label="${getCommandLabel('undo')}"]`).attributes('disabled')).toBeUndefined()
+    expect(wrapper.find(`button[aria-label="${getCommandLabel('redo')}"]`).attributes('disabled')).toBe('')
+  })
+
   it('使用 core 命令注册表的 label 渲染基础按钮', () => {
     const ctx = createCtx()
     wrapper = mount(Toolbar, {

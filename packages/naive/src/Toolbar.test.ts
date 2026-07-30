@@ -185,6 +185,20 @@ describe('Naive Toolbar', () => {
     expect(wrapper.find(`button[aria-label="${getCommandLabel('clearFormat')}"]`).exists()).toBe(true)
   })
 
+  it('根据历史命令可用性禁用撤销和重做按钮', () => {
+    const ctx = createCtx()
+    ctx.editor.value = {
+      can: () => ({ undo: () => true, redo: () => false }),
+    } as never
+    wrapper = mount(Toolbar, {
+      attachTo: document.body,
+      props: { ctx, toolbar: [['undo', 'redo']] },
+    })
+
+    expect(wrapper.find(`button[aria-label="${getCommandLabel('undo')}"]`).attributes('disabled')).toBeUndefined()
+    expect(wrapper.find(`button[aria-label="${getCommandLabel('redo')}"]`).attributes('disabled')).toBe('')
+  })
+
   it('下拉和弹出类工具也接入 Naive tooltip 触发器', () => {
     const ctx = createCtx()
     wrapper = mount(Toolbar, {

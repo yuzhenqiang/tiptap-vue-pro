@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import { shallowRef } from 'vue'
 import {
   COMMAND_GROUPS,
   COMMAND_REGISTRY,
@@ -6,12 +7,16 @@ import {
   getActiveTextAlign,
   getCommandMeta,
   isToolbarCommandActive,
+  isToolbarCommandEnabled,
   runToolbarCommand,
 } from './commandRegistry'
 import { DEFAULT_TOOLBAR } from './toolbar'
 import type { ProEditorContext } from './types'
 
-function createCtx(active: Array<string | Record<string, unknown>> = []) {
+function createCtx(
+  active: Array<string | Record<string, unknown>> = [],
+  history: { undo?: boolean; redo?: boolean } = {},
+) {
   const commands = {
     undo: vi.fn(),
     redo: vi.fn(),
@@ -48,6 +53,12 @@ function createCtx(active: Array<string | Record<string, unknown>> = []) {
   )
 
   return {
+    editor: shallowRef({
+      can: () => ({
+        undo: () => history.undo ?? false,
+        redo: () => history.redo ?? false,
+      }),
+    }),
     commands,
     isActive,
   } as unknown as ProEditorContext & { commands: typeof commands; isActive: typeof isActive }
@@ -151,6 +162,14 @@ describe('command registry', () => {
     expect(isToolbarCommandActive(ctx, 'bulletList')).toBe(true)
     expect(isToolbarCommandActive(ctx, 'heading', 3)).toBe(true)
     expect(isToolbarCommandActive(ctx, 'align', 'right')).toBe(true)
+  })
+
+  it('reports undo and redo availability as enabled states', () => {
+    const ctx = createCtx([], { undo: true, redo: false })
+
+    expect(isToolbarCommandEnabled(ctx, 'undo')).toBe(true)
+    expect(isToolbarCommandEnabled(ctx, 'redo')).toBe(false)
+    expect(isToolbarCommandEnabled(ctx, 'bold')).toBe(true)
   })
 
   it('derives active heading and alignment labels from editor state', () => {

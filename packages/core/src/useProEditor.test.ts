@@ -5,6 +5,7 @@ import { EditorContent } from '@tiptap/vue-3'
 import { AllSelection } from '@tiptap/pm/state'
 import type { EditorView } from '@tiptap/pm/view'
 import { useProEditor } from './useProEditor'
+import { isToolbarCommandEnabled } from './commandRegistry'
 import { getActiveLinkRange } from './linkRange'
 import { getSelectedFileAttachment } from './fileAttachmentSelection'
 import { getSelectedHorizontalRule } from './horizontalRuleSelection'
@@ -1341,17 +1342,28 @@ describe('useProEditor — 其他命令', () => {
     const { ctx } = mountEditor({ content: '<p>a</p>' })
     const ed = await ready(ctx)
     const before = ed.getHTML()
+    expect(isToolbarCommandEnabled(ctx, 'undo')).toBe(false)
+    expect(isToolbarCommandEnabled(ctx, 'redo')).toBe(false)
+
     selectAll(ctx)
     ctx.commands.bold()
     await nextTick()
     const afterBold = ed.getHTML()
     expect(afterBold).not.toBe(before)
+    expect(isToolbarCommandEnabled(ctx, 'undo')).toBe(true)
+    expect(isToolbarCommandEnabled(ctx, 'redo')).toBe(false)
+
     ctx.commands.undo()
     await nextTick()
     expect(ed.getHTML()).toBe(before)
+    expect(isToolbarCommandEnabled(ctx, 'undo')).toBe(false)
+    expect(isToolbarCommandEnabled(ctx, 'redo')).toBe(true)
+
     ctx.commands.redo()
     await nextTick()
     expect(ed.getHTML()).toBe(afterBold)
+    expect(isToolbarCommandEnabled(ctx, 'undo')).toBe(true)
+    expect(isToolbarCommandEnabled(ctx, 'redo')).toBe(false)
   })
 
   it('ensureFocusAtEnd 不报错且光标到末尾', async () => {

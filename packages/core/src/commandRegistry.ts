@@ -24,6 +24,7 @@ export interface CommandMeta {
     | 'utility'
   execute?: (ctx: ProEditorContext, payload?: ToolbarCommandPayload) => void
   isActive?: (ctx: ProEditorContext, payload?: ToolbarCommandPayload) => boolean
+  isEnabled?: (ctx: ProEditorContext, payload?: ToolbarCommandPayload) => boolean
 }
 
 export const COMMAND_GROUPS: ToolbarConfig = DEFAULT_TOOLBAR
@@ -49,8 +50,22 @@ function payloadHorizontalRuleVariant(payload?: ToolbarCommandPayload) {
 }
 
 export const COMMAND_REGISTRY: Record<ToolbarBuiltinKey, CommandMeta> = {
-  undo: { id: 'undo', label: '撤销', icon: 'Undo2', group: 'history', execute: (ctx) => ctx.commands.undo() },
-  redo: { id: 'redo', label: '重做', icon: 'Redo2', group: 'history', execute: (ctx) => ctx.commands.redo() },
+  undo: {
+    id: 'undo',
+    label: '撤销',
+    icon: 'Undo2',
+    group: 'history',
+    execute: (ctx) => ctx.commands.undo(),
+    isEnabled: (ctx) => ctx.editor.value?.can?.().undo() ?? false,
+  },
+  redo: {
+    id: 'redo',
+    label: '重做',
+    icon: 'Redo2',
+    group: 'history',
+    execute: (ctx) => ctx.commands.redo(),
+    isEnabled: (ctx) => ctx.editor.value?.can?.().redo() ?? false,
+  },
   heading: {
     id: 'heading',
     label: '标题',
@@ -136,6 +151,14 @@ export function isToolbarCommandActive(
   payload?: ToolbarCommandPayload,
 ): boolean {
   return getCommandMeta(id).isActive?.(ctx, payload) ?? false
+}
+
+export function isToolbarCommandEnabled(
+  ctx: ProEditorContext,
+  id: ToolbarBuiltinKey,
+  payload?: ToolbarCommandPayload,
+): boolean {
+  return getCommandMeta(id).isEnabled?.(ctx, payload) ?? true
 }
 
 export function getActiveHeadingLevel(ctx: ProEditorContext): 0 | 1 | 2 | 3 | 4 | 5 | 6 {

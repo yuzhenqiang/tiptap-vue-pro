@@ -51,6 +51,7 @@ import {
   getCommandLabel,
   importMarkdownFile,
   isToolbarCommandActive,
+  isToolbarCommandEnabled,
   normalizeToolbarConfig,
   printEditorContent,
   resolveLocale,
@@ -165,6 +166,9 @@ function commandLabel(id: ToolbarBuiltinKey) {
 }
 function commandActive(id: ToolbarBuiltinKey, payload?: ToolbarCommandPayload) {
   return isToolbarCommandActive(ctx.value, id, payload)
+}
+function commandEnabled(id: ToolbarBuiltinKey, payload?: ToolbarCommandPayload) {
+  return isToolbarCommandEnabled(ctx.value, id, payload)
 }
 function runCommand(id: ToolbarBuiltinKey, payload?: ToolbarCommandPayload) {
   props.debugLog?.('adapter', 'toolbar-click', { command: id })
@@ -875,14 +879,14 @@ function confirmLink() {
       <template v-for="item in group" :key="item">
         <NTooltip v-if="item === 'undo'" placement="top" :show-arrow="false">
           <template #trigger>
-            <NButton text class="tvp-icon-btn" :aria-label="commandLabel('undo')" @click="runCommand('undo')"><Undo2 :size="18" /></NButton>
+            <NButton text class="tvp-icon-btn" :aria-label="commandLabel('undo')" :disabled="!commandEnabled('undo')" @click="runCommand('undo')"><Undo2 :size="18" /></NButton>
           </template>
           {{ commandLabel('undo') }}
         </NTooltip>
 
         <NTooltip v-else-if="item === 'redo'" placement="top" :show-arrow="false">
           <template #trigger>
-            <NButton text class="tvp-icon-btn" :aria-label="commandLabel('redo')" @click="runCommand('redo')"><Redo2 :size="18" /></NButton>
+            <NButton text class="tvp-icon-btn" :aria-label="commandLabel('redo')" :disabled="!commandEnabled('redo')" @click="runCommand('redo')"><Redo2 :size="18" /></NButton>
           </template>
           {{ commandLabel('redo') }}
         </NTooltip>

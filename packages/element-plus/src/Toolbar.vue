@@ -27,6 +27,7 @@ import {
   getCommandLabel,
   importMarkdownFile,
   isToolbarCommandActive,
+  isToolbarCommandEnabled,
   normalizeToolbarConfig,
   printEditorContent,
   resolveLocale,
@@ -157,6 +158,9 @@ function commandLabel(id: ToolbarBuiltinKey) {
 }
 function commandActive(id: ToolbarBuiltinKey, payload?: ToolbarCommandPayload) {
   return isToolbarCommandActive(ctx.value, id, payload)
+}
+function commandEnabled(id: ToolbarBuiltinKey, payload?: ToolbarCommandPayload) {
+  return isToolbarCommandEnabled(ctx.value, id, payload)
 }
 function runCommand(id: ToolbarBuiltinKey, payload?: ToolbarCommandPayload) {
   props.debugLog?.('adapter', 'toolbar-click', { command: id })
@@ -796,11 +800,11 @@ function confirmLink() {
 
       <template v-for="item in group" :key="item">
         <ElTooltip v-if="item === 'undo'" :content="commandLabel('undo')" placement="top" :show-after="300">
-          <ElButton text class="tvp-icon-btn" :aria-label="commandLabel('undo')" @click="runCommand('undo')"><Undo2 :size="18" /></ElButton>
+          <ElButton text class="tvp-icon-btn" :aria-label="commandLabel('undo')" :disabled="!commandEnabled('undo')" @click="runCommand('undo')"><Undo2 :size="18" /></ElButton>
         </ElTooltip>
 
         <ElTooltip v-else-if="item === 'redo'" :content="commandLabel('redo')" placement="top" :show-after="300">
-          <ElButton text class="tvp-icon-btn" :aria-label="commandLabel('redo')" @click="runCommand('redo')"><Redo2 :size="18" /></ElButton>
+          <ElButton text class="tvp-icon-btn" :aria-label="commandLabel('redo')" :disabled="!commandEnabled('redo')" @click="runCommand('redo')"><Redo2 :size="18" /></ElButton>
         </ElTooltip>
 
         <ElDropdown v-else-if="item === 'heading'" trigger="click" @command="onHeading">
