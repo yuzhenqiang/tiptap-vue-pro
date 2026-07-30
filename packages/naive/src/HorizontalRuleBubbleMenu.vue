@@ -143,6 +143,10 @@ useEditorPluginRegistration({
   flex: 0 0 auto;
 }
 
+.tvp-hr-bubble :deep(.n-button.n-button--primary-type) {
+  border-radius: 6px;
+}
+
 .tvp-hr-bubble__preview {
   display: block;
   width: 16px;

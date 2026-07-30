@@ -1560,6 +1560,7 @@ function confirmLink() {
 
 .tvp-toolbar .tvp-icon-btn.n-button--primary-type {
   border-color: var(--n-primary-color, #18a058);
+  border-radius: 6px;
   background: color-mix(in srgb, var(--n-primary-color, #18a058) 10%, transparent);
   color: var(--n-primary-color, #18a058);
 }

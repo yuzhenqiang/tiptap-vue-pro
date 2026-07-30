@@ -159,6 +159,7 @@ useEditorPluginRegistration({
 .tvp-bubble :deep(.n-button.n-button--primary-type:focus) {
   color: var(--n-primary-color, #18a058);
   background: var(--n-primary-color-suppl, rgba(24, 160, 88, 0.12));
+  border-radius: 6px;
 }
 
 .tvp-bubble-link-mask {
